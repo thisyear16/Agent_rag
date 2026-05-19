@@ -1,0 +1,38 @@
+[
+  {
+    "product_id": "P001",
+    "name": "智能手环X1",
+    "category": "智能穿戴",
+    "price": 299.00,
+    "description": "7天长续航，24小时心率监测，50米防水，支持多种运动模式",
+    "specs": {
+      "screen": "1.56英寸AMOLED",
+      "battery": "300mAh",
+      "waterproof": "5ATM"
+    }
+  },
+  {
+    "product_id": "P002",
+    "name": "无线蓝牙耳机Pro",
+    "category": "音频设备",
+    "price": 599.00,
+    "description": "主动降噪，30小时续航，HiFi音质，触控操作",
+    "specs": {
+      "noise_cancellation": "ANC主动降噪",
+      "battery_life": "30小时",
+      "bluetooth": "5.2"
+    }
+  },
+  {
+    "product_id": "P003",
+    "name": "智能扫地机器人S9",
+    "category": "智能家居",
+    "price": 1999.00,
+    "description": "激光导航，2500Pa大吸力，自动集尘，APP智能控制",
+    "specs": {
+      "suction": "2500Pa",
+      "navigation": "LDS激光导航",
+      "battery": "5200mAh"
+    }
+  }
+]

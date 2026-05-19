@@ -1,0 +1,8 @@
+data/uploads/
+__pycache__/
+*.pyc
+.env
+react-agent-rag/
+models/
+logs/
+data/chroma_db/

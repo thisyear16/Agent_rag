@@ -1,0 +1,67 @@
+# ============================================================
+# 开发环境 Docker Compose
+# - 不启动 vLLM（无需 GPU），LLM 直接调用千问 API
+# - App 使用 --reload 热重载，方便本地调试
+# - 嵌入模型可配置为 CPU 运行
+#
+# 启动命令：
+#   docker-compose -f docker-compose.dev.yml up --build
+# ============================================================
+
+version: '3.8'
+
+services:
+
+  # ── Redis 缓存 ──────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: redis-cache-dev
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_dev_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # ── 客服应用（开发模式）────────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: customer-service-app-dev
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config:/app/config
+      - ./src:/app/src          # 挂载源码，配合 --reload 实现热更新
+    environment:
+      - APP_ENV=development     # 关键：触发千问 API 模式
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - EMBEDDING_DEVICE=cpu   # 开发环境用 CPU 跑嵌入模型
+    env_file:
+      - .env.dev                # 开发专用 env（含千问 API Key）
+    depends_on:
+      redis:
+        condition: service_healthy
+    # 单 worker + 热重载，方便调试
+    command: >
+      uvicorn src.main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
+      --workers 1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  redis_dev_data:

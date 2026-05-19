@@ -1,0 +1,56 @@
+# ==============================================================
+# 生产环境配置模板 (env.example)
+# 复制为 .env 后填写实际值
+# 开发环境请使用 .env.dev.example -> .env.dev
+# ==============================================================
+
+# Application
+APP_NAME=intelligent-customer-service
+APP_ENV=production
+APP_PORT=8000
+LOG_LEVEL=INFO
+
+# LLM Provider （可选，不填则自动推导：dev->qianwen / prod->vllm）
+# LLM_PROVIDER=vllm
+
+# ── 生产环境：vLLM 服务 ──────────────────────────────────────
+VLLM_API_BASE=http://localhost:8001/v1
+VLLM_MODEL_NAME=Qwen/Qwen2-7B-Instruct
+VLLM_API_KEY=EMPTY
+
+# ── 开发环境：千问 API (DashScope) ──────────────────────────
+# 获取 API Key：https://dashscope.aliyuncs.com
+QIANWEN_API_KEY=your_dashscope_api_key
+QIANWEN_API_BASE=https://dashscope.aliyuncs.com/compatible-mode/v1
+# 可选模型：qwen-turbo / qwen-plus / qwen-max / qwen-long
+QIANWEN_MODEL_NAME=qwen-plus
+
+# Embedding Models
+BGE_MODEL_NAME=BAAI/bge-m3
+RERANKER_MODEL_NAME=BAAI/bge-reranker-v2-m3
+EMBEDDING_DEVICE=cuda
+
+# Vector Store
+CHROMA_PERSIST_DIR=./data/chroma_db
+CHROMA_COLLECTION_ECOMMERCE=ecommerce_knowledge
+CHROMA_COLLECTION_ADVERTISING=advertising_knowledge
+
+# LangSmith
+LANGCHAIN_TRACING_V2=true
+LANGCHAIN_ENDPOINT=https://api.smith.langchain.com
+LANGCHAIN_API_KEY=your_langsmith_api_key
+LANGCHAIN_PROJECT=customer-service-prod
+
+# Redis (for caching)
+REDIS_HOST=localhost
+REDIS_PORT=6379
+REDIS_DB=0
+
+# Retrieval Config
+TOP_K_RETRIEVAL=10
+TOP_K_RERANK=3
+SIMILARITY_THRESHOLD=0.7
+
+# LLM Parameters
+MAX_TOKENS=2048
+TEMPERATURE=0.7
